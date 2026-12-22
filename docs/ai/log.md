@@ -1,5 +1,16 @@
 # Persistence Log (GRG-SWP)
 
+## 2026-12-22 (#16)
+
+- **Update** [STATE.md](STATE.md) — #16 closing (Manifest/Sidebars/Landing Page, Verifikationsstand, SA-01-Überlauf-Hinweis); Pending unverändert.
+- **Update** [HANDOFF.md](HANDOFF.md) — #16 als „closing" im Kopf vermerkt, offene Tasks unverändert; OKF-Envelope-Sources ergänzt.
+- **Update** [CONVENTIONS.md](CONVENTIONS.md) — Manifest `assets/lessons.js` als einzige Quelle, Landing Page/Sidebars und Assets-Liste (`lessons.js`, `nav.js`) nachgezogen.
+- **Update** [DECISIONS.md](DECISIONS.md) — ADR „Docs-Seitenleisten aus Lesson-Manifest, Navigator wird Landing Page (#16)".
+- **Update** [ARCHITECTURE.md](ARCHITECTURE.md) — `index.html`/`assets/`-Zeilen und Datenfluss nachgezogen; OKF-Envelope nachgetragen.
+- **Update** [PITFALLS.md](PITFALLS.md) — Drucken mit offenem Panel, Headless-Screenshot, Landing-☰-Null-Guard, Inline-Probe-Aufruf; OKF-Envelope nachgetragen.
+- **Update** [DOMAIN.md](DOMAIN.md) — OKF-Envelope nachgetragen (Envelope-Migration, Body unverändert).
+- **Update** [index.md](index.md) — Legacy-Hinweis aktualisiert (ARCHITECTURE/PITFALLS/DOMAIN migriert).
+
 ## 2026-11-10 (#14)
 
 - **Update** [STATE.md](STATE.md) — Fokus SA-01 (Security Awareness, #14), Completed/Pending neu sortiert, Legacy-Fassung 2026-10-06 ersetzt.

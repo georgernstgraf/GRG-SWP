@@ -3,14 +3,20 @@ type: Handoff
 title: Übergabe (GRG-SWP)
 description: Offene Aufgaben für die nächste Sitzung in GRG-SWP.
 tags: [grg-swp, handoff]
-generated: { by: opencode/knowledge-persistence, at: 2026-11-10T07:18:53Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:52:00Z }
 status: stable
+sources:
+  - id: issue-16
+    resource: https://github.com/georgernstgraf/GRG-SWP/issues/16
+    title: Lernplattform: Docs-Seitenleisten aus Lesson-Manifest + Landing Page
 ---
 
 # HANDOFF
 
 Branch: `main` (GRG-SWP) · **#14 CLOSED 2026-11-10** (Prepared Lesson SA-01
-Security Awareness); offen: UE 4+ (KM5) / restliches KM6 / Domänen-Rework
+Security Awareness) · **#16 closing 2026-12-22** (Docs-Seitenleisten +
+Landing Page; Orchestrator schließt); offen: UE 4+ (KM5) / restliches KM6 /
+Domänen-Rework
 
 ## Offene Tasks
 

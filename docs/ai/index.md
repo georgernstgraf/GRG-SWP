@@ -13,6 +13,5 @@ okf_version: "0.2"
 | [DOMAIN.md](DOMAIN.md) | Domain Notes | Domänenbegriffe des Fachs/Projekts |
 | [HISTORY.md](HISTORY.md) | History Archive | Append-only-Archiv supersedierter Einträge |
 
-Legacy-Hinweis: PITFALLS.md, ARCHITECTURE.md und DOMAIN.md tragen noch kein
-OKF-Frontmatter — toleriert, sie bekommen den Envelope, wenn der Skill sie
-das nächste Mal anfasst.
+Alle Konzeptdateien tragen den OKF-Envelope (`ARCHITECTURE.md`, `PITFALLS.md`
+und `DOMAIN.md` wurden am 2026-12-22 mit #16 nachgezogen).

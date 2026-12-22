@@ -24,10 +24,16 @@ GitHub Pages ist die **Lernplattform**: veröffentlicht wird **nur `unterricht/`
 `.github/workflows/pages.yml`. Klassenordner (`3ahwii/`, `ARCHIV/`),
 `Sample_Projects/`, `Unterlagen/` usw. werden **nicht** deployt.
 
-- Der Root-`index.html` ist der **Navigator** und verlinkt ausschließlich
-  `unterricht/`-Ziele. Neue Lessons werden im selben Commit dort eingetragen.
+- `assets/lessons.js` ist das **Lesson-Manifest** und die **einzige Quelle**
+  der Lektionsliste (Gruppen + Lessons mit `path`/`title`/`blurb`/`group`).
+  Neue Lessons werden im selben Commit **dort** eingetragen.
+- Der Root-`index.html` ist die **Landing Page**; die Lektionsliste rendert
+  `assets/nav.js` aus dem Manifest. Auf Lesson-Seiten liefert `assets/nav.js`
+  zusätzlich das In-Page-TOC rechts; beide Panels (links Navigation ☰,
+  rechts Inhalt ≡) sind klappbar und standardmäßig zu.
 - Zentrale Assets: `assets/` (`loader.js`, `lesson.css`, `quiz.js`, `theme.js`,
-  `site.js`, `github-pages-link.js`); Nutzung über `./serve.sh`, nie `file://`.
+  `site.js`, `github-pages-link.js`, `lessons.js`, `nav.js`); Nutzung über
+  `./serve.sh`, nie `file://`.
 - Prepared Lessons liegen flach unter `unterricht/<PREFIX>-<NN>-<slug>/` und sind
   **Lektion und Präsentation in einem** (beamer-taugliche Einzel-HTML); der
   Klassenordner `3ahwii/` (Datums-UE-Ordner) ist **nicht** Teil der Lernplattform.

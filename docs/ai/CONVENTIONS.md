@@ -3,12 +3,15 @@ type: Conventions
 title: Conventions (GRG-SWP)
 description: Verbindliche Konventionen des Unterrichts-Repos (Ablage, Lessons, Code, Lehrplan).
 tags: [grg-swp, conventions]
-generated: { by: opencode/knowledge-persistence, at: 2026-11-10T07:18:53Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:52:00Z }
 status: stable
 sources:
   - id: issue-14
     resource: https://github.com/georgernstgraf/GRG-SWP/issues/14
     title: 3AHWII: Prepared Lesson SA-01 — Security Awareness (Video-Fallstudien)
+  - id: issue-16
+    resource: https://github.com/georgernstgraf/GRG-SWP/issues/16
+    title: Lernplattform: Docs-Seitenleisten aus Lesson-Manifest + Landing Page
 ---
 
 # Conventions
@@ -27,9 +30,10 @@ Follow these without question. Do not deviate unless explicitly told.
 - Wissen für Agenten: `docs/ai/` (HANDOFF/STATE/DECISIONS/ARCHITECTURE/CONVENTIONS/PITFALLS/DOMAIN/HISTORY).
 
 ## Lernplattform (GitHub Pages)
-- GitHub Pages ist die **Lernplattform**: veröffentlicht wird **nur `unterricht/`** (+ zentrales `assets/` + Navigator `index.html`) über `.github/workflows/pages.yml` (rsync). Klassenordner (`3ahwii/`), `ARCHIV/`, `Sample_Projects/`, `Unterlagen/` usw. werden **nicht** deployt.
-- Der Root-`index.html` verlinkt ausschließlich `unterricht/`-Ziele. Neue Lessons werden im selben Commit eingetragen.
-- Zentrale, repo-weite **`assets/`** (`loader.js` mit generischem Inline-Bootstrap, `site.js`, `github-pages-link.js`, `theme.js` mit `localStorage`-Key `swp-theme`, `quiz.js`, `lesson.css`); Nutzung über `./serve.sh`, nie `file://`.
+- GitHub Pages ist die **Lernplattform**: veröffentlicht wird **nur `unterricht/`** (+ zentrales `assets/` + Landing Page `index.html`) über `.github/workflows/pages.yml` (rsync). Klassenordner (`3ahwii/`), `ARCHIV/`, `Sample_Projects/`, `Unterlagen/` usw. werden **nicht** deployt.
+- Das Lesson-Manifest **`assets/lessons.js`** (`window.SITE.lessonGroups` + `window.SITE.lessons`) ist die **einzige Quelle** der Lektionsliste; verlinkt werden ausschließlich `unterricht/<lesson>/lesson.html`-Ziele. Neue Lessons werden im selben Commit **im Manifest** eingetragen (nicht mehr in `index.html`).
+- Der Root-`index.html` ist die **Landing Page**; die Liste in `#lesson-index` und die linke Navigations-Leiste rendert `assets/nav.js` aus dem Manifest. Auf Lesson-Seiten zeigt `assets/nav.js` rechts das In-Page-TOC (aus `h2`/`h3`); beide Panels sind klappbare `<dialog>`-Overlays (Standard zu, Toggles ☰/≡), die Lesson-Spalte bleibt unverändert.
+- Zentrale, repo-weite **`assets/`** (`loader.js` mit generischem Inline-Bootstrap und Injektion von `lessons.js` + `nav.js`, `site.js`, `github-pages-link.js`, `theme.js` mit `localStorage`-Key `swp-theme`, `quiz.js`, `lesson.css`); Nutzung über `./serve.sh`, nie `file://`.
 - Der Klassenordner `3ahwii/` (Datums-UE-Ordner) ist **nicht** Teil der Lernplattform; die Prepared Lessons unter `unterricht/<PREFIX>-<NN>-<slug>/` sind es.
 
 ## Planungs-Format

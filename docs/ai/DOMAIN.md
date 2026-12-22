@@ -1,3 +1,12 @@
+---
+type: Domain Notes
+title: Domain Knowledge (GRG-SWP)
+description: Domänenbegriffe und fachliche Regeln des Unterrichts-Repos (Fach SWP, Kompetenzmodule, Kohorten).
+tags: [grg-swp, domain]
+generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:52:00Z }
+status: stable
+---
+
 # Domain Knowledge
 
 Business rules and domain relationships not obvious from code.

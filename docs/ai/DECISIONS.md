@@ -3,18 +3,47 @@ type: Decisions
 title: Decisions (GRG-SWP)
 description: Aktive technische und didaktische Entscheidungen des Unterrichts-Repos.
 tags: [grg-swp, decisions]
-generated: { by: opencode/knowledge-persistence, at: 2026-11-10T07:18:53Z }
+generated: { by: opencode/knowledge-persistence, at: 2026-12-22T14:52:00Z }
 status: stable
 sources:
   - id: issue-14
     resource: https://github.com/georgernstgraf/GRG-SWP/issues/14
     title: 3AHWII: Prepared Lesson SA-01 — Security Awareness (Video-Fallstudien)
+  - id: issue-16
+    resource: https://github.com/georgernstgraf/GRG-SWP/issues/16
+    title: Lernplattform: Docs-Seitenleisten aus Lesson-Manifest + Landing Page
 ---
 
 # Decisions
 
 Active architectural and technical decisions still in force.
 Superseded decisions are relocated to HISTORY.md.
+
+## 2026-12-22: Docs-Seitenleisten aus Lesson-Manifest, Navigator wird Landing Page (#16)
+
+- **Choice:** Die Lernplattform bekommt das Docs-Sidebar-Pattern aus GRG-PMM
+  (#65): links die globale Lesson-Navigation, rechts das In-Page-TOC (h2+h3)
+  als zwei **klappbare Overlay-Panels** (natives `<dialog>` + `showModal()`,
+  Standard zu, immer sichtbare Toggles ☰/≡ in `.site-chrome`). Datenquelle ist
+  das neue Lesson-Manifest `assets/lessons.js` (Gruppen + Lessons mit
+  `path`/`title`/`blurb`/`group`, ein Pfad pro Zeile); der Root-`index.html`
+  wird zur Landing Page, deren Liste in `#lesson-index` `assets/nav.js` aus
+  dem Manifest rendert. Neue Lessons werden im selben Commit **im Manifest**
+  eingetragen. `assets/loader.js` lädt `lessons.js` vor `nav.js`; der
+  Docs-Panels-Block (inkl. `.baustein`, `scrollbar-gutter: stable`,
+  Print-Regel) steht am Ende von `assets/lesson.css`.
+- **Why:** (1) Beamer-Nutzung: die 42rem-Lesespalte bleibt mit zugeklappten
+  Panels frei, Overlay statt Push vermeidet Layout-Sprünge; (2) Manifest statt
+  Hand-Liste: eine Quelle für Landing, Sidebar und aktuelle-Markierung;
+  (3) Gating über dekodierten Pfadvergleich gegen `__SITE_ROOT__`: Landing und
+  `unterricht/` bekommen die Navigation, TOC und `aria-current="page"` nur bei
+  exaktem Manifest-Treffer — andere Pfade bleiben ohne Chrome.
+- **Considered:** handgepflegte Lesson-Liste im `index.html` behalten;
+  Push-Sidebar statt `<dialog>`.
+- **Tradeoff:** Die Landing-Liste braucht JavaScript (No-JS-Hinweis);
+  `<dialog>` setzt `HTMLDialogElement` voraus (Altbrowser behalten das alte
+  Layout); die GRG-PMM-Referenz hat keinen Null-Guard für fehlendes TOC-Panel
+  (Landing-☰ warf TypeError) — in GRG-SWP nachgezogen (siehe PITFALLS).
 
 ## 2026-11-10: Lernquiz Format 2.1 in GRG-SWP (#14)
 - **Choice**: `assets/quiz.js` auf den PMM-Stand gehoben (dual mode): Lernquiz mit Checkboxen, Lösungsmenge per `data-richtig` an der Option (0–4 richtig), Begründung je Option per `data-grund`, „Überprüfen"/„Nochmal versuchen" je Frage, Infokugeln, Fisher-Yates-Shuffle; `.quiz--lern`-Styles in `assets/lesson.css` portiert (`--ok-bg`/`--err-bg` ergänzt). Lesson-Ablage konsequent `aufgabe.md` (statt `hausaufgabe.md` + Tages-README-Vorlage).
