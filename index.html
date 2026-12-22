@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GRG-SWP — Lektionen</title>
-<script>(function(){var s=location.pathname.split("/");s.pop();(function t(){if(!s.length)return;var r=s.join("/")+"/",e=document.createElement("script");e.src=r+"assets/loader.js";e.setAttribute("data-css","lesson.css");e.setAttribute("data-js","theme.js");e.onerror=function(){s.pop();t()};e.onload=function(){if(!window.__SITE_ROOT__){s.pop();t()}};document.head.appendChild(e)})})();</script>
+<script>(function(){var s=location.pathname.split("/");s.pop();(function t(){if(!s.length)return;var r=s.join("/")+"/",e=document.createElement("script");e.src=r+"assets/loader.js";e.setAttribute("data-css","lesson.css");e.setAttribute("data-js","theme.js");e.onerror=function(){s.pop();t()};e.onload=function(){if(!window.__SITE_ROOT__){s.pop();t()}};document.head.appendChild(e)})()})();</script>
 </head>
 <body>
 <header class="meta">
@@ -17,35 +17,22 @@
 <div class="callout">
   <span class="label">Lernplattform</span>
   Hier stehen die vorbereiteten Lektionen. Jede neue Lektion wird im selben Schritt
-  auf dieser Seite verlinkt. Mit dem Button oben rechts schaltest du zwischen
-  <strong>Hell</strong> und <strong>Dunkel</strong>.
+  im Manifest <code>assets/lessons.js</code> eingetragen. Das <strong>☰</strong>
+  öffnet die Navigation über alle Lessons; auf Lesson-Seiten öffnet
+  <strong>≡</strong> rechts das Inhaltsverzeichnis der aktuellen Seite. Mit dem
+  Button oben rechts schaltest du zwischen <strong>Hell</strong> und
+  <strong>Dunkel</strong>.
 </div>
 
 <h2>Vorbereitete Lektionen</h2>
 
-<h3>Jg III · KM5 — OOP-Fundament</h3>
-<ul>
-  <li>KM5-01 — <a href="unterricht/KM5-01-klasse-instanz-zustand/lesson.html">Klasse, Instanz, Zustand</a>
-      — der Bauplan, die Objekte und ihr Zustand; <code>equals()</code> gegen <code>===</code>.</li>
-  <li>KM5-02 — <a href="unterricht/KM5-02-kapselung-invarianten/lesson.html">Kapselung &amp; Invarianten</a>
-      — Sichtbarkeiten, geprüfte Türen und Fail-Fast gegen ungültigen Zustand.</li>
-  <li>KM5-03 — <a href="unterricht/KM5-03-interfaces-vertraege/lesson.html">Interfaces als Vertrag</a>
-      — „was, nicht wie": mehrere Verträge pro Klasse, structural typing.</li>
-</ul>
-
-<h3>Jg III · KM6 — Architektur &amp; GUI</h3>
-<ul>
-  <li>KM6-06 — <a href="unterricht/KM6-06-schichtentrennung-applikation/lesson.html">Schichtentrennung in einer Applikation</a>
-      — Datenbank-Layer, Service, Controller, Endpoints, View und die Regel „Abhängigkeiten zeigen nach innen".</li>
-</ul>
-
-<h3>Jg III · SA — Security Awareness</h3>
-<ul>
-  <li>SA-01 — <a href="unterricht/SA-01-security-awareness/lesson.html">Fünf Hacks, ein Muster</a>
-      — Supply-Chain-Angriffe verstehen: CDN-Skript &amp; SRI, gesponserte Anzeige &amp;
-      <code>curl | bash</code>, „Testprogramm" &amp; Ausführungsrechte, Deploy-Token &amp;
-      4-Augen-Prinzip, Hardware-Wallet, Zertifikate &amp; Entropie.</li>
-</ul>
+<!-- Die Liste rendert assets/nav.js aus dem Manifest assets/lessons.js
+     (Single Source of Truth #16) — ohne JavaScript bleibt diese Stelle leer. -->
+<div id="lesson-index">
+  <p class="cmt">Die Lektionsliste wird von <code>assets/nav.js</code> aus dem
+  Manifest <code>assets/lessons.js</code> gerendert — ohne JavaScript bleibt
+  diese Stelle leer.</p>
+</div>
 
 <h2>Semesterpläne (Planung)</h2>
 <ul>
